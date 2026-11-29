@@ -130,12 +130,93 @@ button{font:inherit;cursor:pointer}
   .topbar{flex-wrap:wrap}
   .chips{order:3;flex-basis:100%}
 }
+
+/* ===== 홈(모드 선택) ===== */
+#home{display:flex;align-items:center;justify-content:center;padding:24px}
+.home-card{max-width:640px}
+.me{display:inline-flex;gap:8px;align-items:center;background:var(--soft);color:var(--deep);font-weight:700;padding:6px 16px;border-radius:99px;margin-top:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 6px}
+.mode{position:relative;text-align:left;border:2px solid var(--line);background:#fff;border-radius:24px;padding:20px 20px 18px;box-shadow:0 5px 0 var(--line);transition:.12s;color:var(--ink)}
+.mode:hover:not(:disabled){transform:translateY(-2px);border-color:var(--mint)}
+.mode:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.mode:disabled{cursor:default;opacity:.65}
+.mode .ico{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.mode.test .ico{background:#e2f4e9}
+.mode.class .ico{background:#fff1e4}
+.mode h3{margin:0 0 4px;font-family:"Jua",Pretendard,sans-serif;font-weight:400;font-size:24px;color:var(--deep)}
+.mode p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.mode .state{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--soft);color:var(--deep)}
+.mode .state.lock{background:#f3f3ef;color:#8d958f}
+.mode .state.go{background:var(--peach);color:#fff}
+
+/* ===== 상단바 모드 표시 ===== */
+.modebadge{font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.modebadge.test{background:var(--soft);color:var(--deep)}
+.modebadge.class{background:#fff1e4;color:#c36c33}
+.homebtn{padding:6px 14px;font-size:14px}
+.chip.right{background:var(--soft);border-color:var(--green);color:var(--green-d)}
+.chip.wrong{background:#fdeaea;border-color:#f0b4b4;color:#d76b6b}
+.chip.right.current,.chip.wrong.current{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ===== 필기 도구 ===== */
+.pane.passage-pane{padding:0 0 20px;position:relative}
+.inkbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:2px dashed var(--line);border-radius:22px 22px 0 0}
+.tool{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;padding:0;display:flex;align-items:center;justify-content:center;transition:.1s;flex:none}
+.tool.on{border-color:var(--deep);box-shadow:0 0 0 3px var(--mint)}
+.tool .dot{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.tool .bar{width:20px;height:10px;border-radius:3px;background:var(--c)}
+.tool svg{width:18px;height:18px}
+.tsep{width:2px;height:22px;background:var(--line);border-radius:2px;margin:0 3px}
+.ttext{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--deep);white-space:nowrap;flex:none}
+.ttext.on{background:var(--green);border-color:var(--green);color:#fff}
+.ttext.danger{background:var(--pink);border-color:var(--pink);color:#fff}
+.inkbar .grow{flex:1}
+
+.paper-host{padding:18px 24px 0}
+.paper-wrap{position:relative;overflow:hidden}
+.paper{position:absolute;top:0;left:0;width:660px;transform-origin:0 0}
+.paper-content{position:relative;z-index:1}
+.paper canvas{position:absolute;top:0;left:0}
+.paper canvas.hl{z-index:2;mix-blend-mode:multiply;pointer-events:none}
+.paper canvas.ink{z-index:3;touch-action:none;cursor:crosshair}
+.paper.off canvas.ink{pointer-events:none}
+.paper.eraser canvas.ink{cursor:cell}
+mark.ev{background:#fff1a8;color:inherit;border-radius:3px;box-shadow:0 2px 0 #f7d75c;padding:0}
+
+/* ===== 수업하기: 문항 영역 ===== */
+.choice:disabled{cursor:default;color:var(--ink);opacity:1;-webkit-text-fill-color:currentColor}
+.choice .tag{margin-left:auto;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;align-self:center;font-family:Pretendard,sans-serif}
+.choice.mine{border-color:#9cc9b3;background:#f6fbf8}
+.choice.mine .tag.my{background:var(--soft);color:var(--deep)}
+.choice.right{border-color:var(--green);background:var(--soft);box-shadow:0 3px 0 var(--mint)}
+.choice.right .cn{color:var(--green-d)}
+.choice.right .tag.ans{background:var(--green);color:#fff}
+.choice.wrong{border-color:#f0b4b4;background:#fff6f6;box-shadow:0 3px 0 #fbe1e1}
+.choice.wrong .cn{color:#d76b6b}
+.choice.short{flex-direction:column;align-items:center;gap:4px}
+.choice.short .tag{margin:0}
+.exp{margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--cream);border:2px solid var(--mint);line-height:1.65;font-size:15px}
+.exp .h{font-family:"Jua",Pretendard,sans-serif;font-size:19px;color:var(--deep);margin-bottom:4px}
+.exp.wait{border-style:dashed;color:var(--muted);text-align:center;font-size:14px}
+.note{margin-top:16px}
+.note label{display:block;font-weight:700;color:var(--deep);font-size:14px;margin-bottom:6px}
+.note textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:15px;line-height:1.6;padding:12px 14px;border:2px solid var(--line);border-radius:16px;outline:none;background:#fffef9 repeating-linear-gradient(transparent 0 23px,#eef4ef 23px 24px);background-attachment:local;background-position:0 12px}
+.note textarea:focus{border-color:var(--green)}
+.note .saved{font-size:12px;color:var(--muted);margin-top:4px;min-height:1em}
+.result-actions{display:flex;gap:10px;justify-content:center;margin-top:6px}
+
+@media (max-width:900px){
+  .qwrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr);overflow:hidden}
+  .pane{overflow-y:auto}
+  .modes{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
 
-<!-- ========== 시작 화면 ========== -->
-<section id="start" class="screen">
+<!-- ========== 로그인 ========== -->
+<section id="start" class="screen hidden">
   <div class="start-card">
     <svg class="sprout" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="16" ry="4" fill="#d7eadf"/><path d="M32 54V30" stroke="#3f9a70" stroke-width="4" stroke-linecap="round"/><path d="M32 34C32 22 22 16 10 18c0 12 10 18 22 16z" fill="#7fcca2"/><path d="M32 30c0-12 10-18 22-16 0 12-10 18-22 16z" fill="#5bb98c"/><circle cx="21" cy="25" r="1.6" fill="#2f6b4f"/><circle cx="27" cy="27" r="1.6" fill="#2f6b4f"/><path d="M22 29q2.5 2 5 0" stroke="#2f6b4f" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
     <div class="badge">English · 중3</div>
@@ -145,27 +226,79 @@ button{font:inherit;cursor:pointer}
       <li><b>Part 1</b> 수능 원문 그대로 (1–7번)</li>
       <li><b>Part 2</b> 쉽게 바꾼 변형 문항 (8–13번)</li>
       <li><b>Part 3</b> 원문 장문 이야기 (14–16번)</li>
-      <li>지문 아래 <b>Words</b>를 참고하세요. 괄호 안 번호는 실제 수능 문항 번호예요.</li>
+      <li>지문 위에 펜으로 필기할 수 있어요. 아래 <b>Words</b>도 참고하세요.</li>
     </ul>
     <form id="loginForm" autocomplete="off">
       <label>학번 <input id="sid" inputmode="numeric" maxlength="4" placeholder="예: 3105" required></label>
       <label>이름 <input id="sname" maxlength="10" placeholder="이름" required></label>
       <p id="loginErr" class="err"></p>
-      <button class="btn primary big" type="submit">시작하기</button>
+      <button class="btn primary big" type="submit">들어가기</button>
     </form>
     <p class="source">출처: 한국교육과정평가원, 2027학년도 대학수학능력시험 영어 영역 (수업용으로 일부 변형)</p>
   </div>
 </section>
 
-<!-- ========== 문제 화면 ========== -->
+<!-- ========== 홈: 모드 선택 ========== -->
+<section id="home" class="screen hidden">
+  <div class="start-card home-card">
+    <svg class="sprout" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="16" ry="4" fill="#d7eadf"/><path d="M32 54V30" stroke="#3f9a70" stroke-width="4" stroke-linecap="round"/><path d="M32 34C32 22 22 16 10 18c0 12 10 18 22 16z" fill="#7fcca2"/><path d="M32 30c0-12 10-18 22-16 0 12-10 18-22 16z" fill="#5bb98c"/><circle cx="21" cy="25" r="1.6" fill="#2f6b4f"/><circle cx="27" cy="27" r="1.6" fill="#2f6b4f"/><path d="M22 29q2.5 2 5 0" stroke="#2f6b4f" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+    <h1>2027 수능 영어 맛보기</h1>
+    <div class="me" id="meBadge"></div>
+    <div class="modes">
+      <button class="mode test" id="modeTest">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3f9a70" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>문제 풀기</h3>
+        <p>45분 동안 16문항을 풀어요.<br>지문에 펜으로 끊어 읽기 표시도 할 수 있어요.</p>
+        <span class="state" id="testState">시작하기</span>
+      </button>
+      <button class="mode class" id="modeClass">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e39a6c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <h3>수업하기</h3>
+        <p>지문에 필기하며 함께 풀이해요.<br>정답·근거 문장과 내 노트를 볼 수 있어요.</p>
+        <span class="state lock" id="classState">확인 중…</span>
+      </button>
+    </div>
+    <button class="linkbtn" id="notMeBtn">내 학번·이름이 아니에요</button>
+  </div>
+</section>
+
+<!-- ========== 문제 / 수업 화면 ========== -->
 <section id="quiz" class="screen hidden">
   <header class="topbar">
+    <button class="btn homebtn" id="homeBtn">처음</button>
     <div class="who" id="who"></div>
+    <span class="modebadge" id="modeBadge"></span>
     <nav class="chips" id="chips"></nav>
     <div class="timer" id="timer">45:00</div>
   </header>
   <main class="qwrap">
-    <article class="pane passage-pane" id="passagePane"></article>
+    <article class="pane passage-pane" id="passagePane">
+      <div class="inkbar" id="inkbar">
+        <button class="tool" data-tool="pen" data-color="#2d4038" title="검정 펜"><span class="dot" style="--c:#2d4038"></span></button>
+        <button class="tool" data-tool="pen" data-color="#e05a5a" title="빨강 펜"><span class="dot" style="--c:#e05a5a"></span></button>
+        <button class="tool" data-tool="pen" data-color="#3b7be0" title="파랑 펜"><span class="dot" style="--c:#3b7be0"></span></button>
+        <span class="tsep"></span>
+        <button class="tool" data-tool="hl" data-color="#fff07a" title="노랑 형광펜"><span class="bar" style="--c:#ffe955"></span></button>
+        <button class="tool" data-tool="hl" data-color="#b6efcb" title="초록 형광펜"><span class="bar" style="--c:#9fe6b8"></span></button>
+        <button class="tool" data-tool="hl" data-color="#ffc9dc" title="분홍 형광펜"><span class="bar" style="--c:#ffb3cd"></span></button>
+        <span class="tsep"></span>
+        <button class="tool" data-tool="eraser" title="지우개"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6b4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H8.5l-5-5a2 2 0 0 1 0-2.8l9.2-9.2a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L13 18.3"/><path d="M6 11l7 7"/></svg></button>
+        <button class="tool" id="undoBtn" title="되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6b4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+        <span class="grow"></span>
+        <button class="ttext" id="fingerBtn" title="펜이 없으면 켜세요">손가락 필기</button>
+        <button class="ttext" data-tool="off" id="offBtn">필기 끄기</button>
+        <button class="ttext" id="clearBtn">모두 지우기</button>
+      </div>
+      <div class="paper-host" id="paperHost">
+        <div class="paper-wrap" id="paperWrap">
+          <div class="paper" id="paper">
+            <div class="paper-content" id="paperContent"></div>
+            <canvas class="hl" id="hlCanvas"></canvas>
+            <canvas class="ink" id="inkCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </article>
     <article class="pane question-pane" id="questionPane"></article>
   </main>
   <footer class="bottombar">
@@ -187,7 +320,7 @@ button{font:inherit;cursor:pointer}
   </div>
 </div>
 
-<!-- ========== 결과 화면 ========== -->
+<!-- ========== 결과 ========== -->
 <section id="result" class="screen hidden">
   <div class="start-card">
     <svg class="sprout" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="16" ry="4" fill="#d7eadf"/><path d="M32 54V30" stroke="#3f9a70" stroke-width="4" stroke-linecap="round"/><path d="M32 34C32 22 22 16 10 18c0 12 10 18 22 16z" fill="#7fcca2"/><path d="M32 30c0-12 10-18 22-16 0 12-10 18-22 16z" fill="#5bb98c"/><circle cx="21" cy="25" r="1.6" fill="#2f6b4f"/><circle cx="27" cy="27" r="1.6" fill="#2f6b4f"/><path d="M22 29q2.5 2 5 0" stroke="#2f6b4f" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
@@ -195,8 +328,8 @@ button{font:inherit;cursor:pointer}
     <h1 id="resultName"></h1>
     <div class="score" id="scoreBox"></div>
     <div class="oxgrid" id="oxGrid"></div>
-    <p class="sub">틀린 문제는 풀이 시간에 함께 확인해요. 화면은 그대로 두세요!</p>
-    <button class="linkbtn" id="resetBtn">이 크롬북을 다른 학생이 쓸 때 누르세요</button>
+    <p class="sub">틀린 문제는 '수업하기'에서 함께 확인해요!</p>
+    <div class="result-actions"><button class="btn primary" id="toHomeBtn">처음 화면으로</button></div>
   </div>
 </section>
 
@@ -346,40 +479,118 @@ const QUESTIONS = [
   q:"윗글에 관한 내용으로 적절하지 <u>않은</u> 것은?",
   choices:["Andy는 농구 결승전에서 다른 어떤 선수들보다 많이 득점했다.","Andy는 상담 교사의 질문을 듣고 잠시 동안 생각했다.","Andy는 팀 훈련에 결국 복귀하지 않았다.","Charles는 Andy의 경기력을 칭찬했다.","Andy의 아버지는 사정을 알고 Andy를 위로했다."] }
 ];
+
 </script>
 <script>
-// ▼▼▼ Apps Script 웹 앱 URL을 여기에 붙여 넣으세요 ▼▼▼
+// ▼▼▼ Apps Script 웹 앱 URL ▼▼▼
 const API_URL = "https://script.google.com/macros/s/AKfycbyisVGd7Z73zWLmVZRAWV1OHmGnKlBEdLFEAs4Ts_KynpVjxxKx_1bBOJm8aKv_c28o/exec";
-// ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+// ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 
 const KEY = "suneung2027_taste_v1";
+const INK_KEY = KEY + "_ink";
+const PAPER_W = 660;
 const $ = id => document.getElementById(id);
 const CIRCLE = ["①","②","③","④","⑤"];
-let S = load() || { sid:"", name:"", answers:Array(QUESTIONS.length).fill(0), cur:0, startedAt:0, done:null };
-let timerId = null;
 
-function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } }
+function blankState(){ return { sid:"", name:"", answers:Array(QUESTIONS.length).fill(0), cur:0, startedAt:0, done:null, mode:null, notes:{} }; }
+let S = Object.assign(blankState(), loadJSON(KEY) || {});
+let INK = loadJSON(INK_KEY) || {};
+let STATUS = { open:false, reveal:false, meta:null };
+let timerId = null, pollId = null;
+
+function loadJSON(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
-function show(id){ ["start","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s!==id)); }
+function saveInk(){ try { localStorage.setItem(INK_KEY, JSON.stringify(INK)); } catch(e){} }
+function show(id){ ["start","home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s!==id)); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
-/* ---------- 시작 ---------- */
+/* =========================================================
+   서버 상태 (수업하기 열림 / 정답 공개)
+   ========================================================= */
+async function fetchStatus(){
+  if (!/^https:\/\//.test(API_URL)) return;
+  try {
+    const r = await fetch(`${API_URL}?action=status&t=${Date.now()}`);
+    const d = await r.json();
+    if (d && d.ok) {
+      const changed = d.reveal !== STATUS.reveal || d.open !== STATUS.open;
+      STATUS = { open:d.open, reveal:d.reveal, meta:d.meta };
+      if (changed) onStatusChange();
+    }
+  } catch(e) {}
+}
+function onStatusChange(){
+  if (!$("home").classList.contains("hidden")) renderHome();
+  if (!$("quiz").classList.contains("hidden") && S.mode === "class") {
+    if (!STATUS.open) { goHome(); return; }
+    render(true);
+  }
+}
+function startPolling(){ stopPolling(); fetchStatus(); pollId = setInterval(fetchStatus, 8000); }
+function stopPolling(){ if (pollId) clearInterval(pollId); pollId = null; }
+function metaOf(n){ return STATUS.reveal && STATUS.meta ? STATUS.meta.find(m => m.n === n) : null; }
+
+/* =========================================================
+   로그인 / 홈
+   ========================================================= */
 $("loginForm").addEventListener("submit", e => {
   e.preventDefault();
   const sid = $("sid").value.trim(), name = $("sname").value.trim();
   if (!/^\d{4}$/.test(sid)) { $("loginErr").textContent = "학번은 숫자 4자리로 입력하세요."; return; }
   if (!name) { $("loginErr").textContent = "이름을 입력하세요."; return; }
-  S.sid = sid; S.name = name; S.startedAt = Date.now(); S.cur = 0;
-  save(); startQuiz();
+  S.sid = sid; S.name = name; save(); goHome();
 });
 
-function startQuiz(){
-  show("quiz");
-  $("who").textContent = `${S.sid} ${S.name}`;
-  buildChips(); render(); tick();
-  timerId = setInterval(tick, 1000);
+function goHome(){
+  clearInterval(timerId);
+  S.mode = null; save();
+  show("home"); renderHome(); startPolling();
 }
 
-/* ---------- 타이머 ---------- */
+function renderHome(){
+  $("meBadge").textContent = `${S.sid} ${S.name}`;
+  const ts = $("testState");
+  if (S.done) { ts.textContent = `제출 완료 · ${S.done.score}/${S.done.total}점`; ts.className = "state"; }
+  else if (S.startedAt) { ts.textContent = "이어서 풀기"; ts.className = "state go"; }
+  else { ts.textContent = "시작하기"; ts.className = "state go"; }
+  const cs = $("classState"), cb = $("modeClass");
+  if (STATUS.open) { cs.textContent = STATUS.reveal ? "열림 · 정답 공개됨" : "열림"; cs.className = "state go"; cb.disabled = false; }
+  else { cs.textContent = "선생님이 열어 주면 시작해요"; cs.className = "state lock"; cb.disabled = true; }
+}
+
+$("modeTest").onclick = () => {
+  if (S.done) { showResult(); return; }
+  if (!S.startedAt) { S.startedAt = Date.now(); S.cur = 0; }
+  S.mode = "test"; save(); enterQuiz();
+};
+$("modeClass").onclick = () => {
+  if (!STATUS.open) return;
+  S.mode = "class"; save(); enterQuiz();
+};
+$("notMeBtn").onclick = () => {
+  const b = $("notMeBtn");
+  if (!b.dataset.confirm) { b.dataset.confirm = "1"; b.textContent = "답안과 필기가 모두 지워져요. 한 번 더 누르면 초기화"; return; }
+  try { localStorage.removeItem(KEY); localStorage.removeItem(INK_KEY); } catch(e){}
+  location.reload();
+};
+
+/* =========================================================
+   문제 / 수업 화면
+   ========================================================= */
+function enterQuiz(){
+  show("quiz");
+  const cls = S.mode === "class";
+  $("who").textContent = `${S.sid} ${S.name}`;
+  $("modeBadge").textContent = cls ? "수업하기" : "문제 풀기";
+  $("modeBadge").className = "modebadge " + (cls ? "class" : "test");
+  $("timer").classList.toggle("hidden", cls);
+  clearInterval(timerId);
+  if (cls) startPolling();
+  else { stopPolling(); tick(); timerId = setInterval(tick, 1000); }
+  buildChips(); render();
+}
+$("homeBtn").onclick = goHome;
+
 function tick(){
   const left = TIME_LIMIT_MIN*60 - Math.floor((Date.now()-S.startedAt)/1000);
   const t = $("timer");
@@ -389,7 +600,6 @@ function tick(){
   t.className = "timer" + (left <= 300 ? " warn" : "");
 }
 
-/* ---------- 문항 번호 칩 ---------- */
 function buildChips(){
   const c = $("chips"); c.innerHTML = "";
   QUESTIONS.forEach((q,i) => {
@@ -401,12 +611,20 @@ function buildChips(){
   });
 }
 function updateChips(){
+  const cls = S.mode === "class";
   [...$("chips").querySelectorAll(".chip")].forEach((b,i) => {
-    b.classList.toggle("answered", S.answers[i] > 0);
+    const m = cls ? metaOf(QUESTIONS[i].n) : null;
+    b.classList.toggle("answered", !m && S.answers[i] > 0);
+    b.classList.toggle("right", !!m && S.answers[i] === m.ans);
+    b.classList.toggle("wrong", !!m && S.answers[i] !== m.ans);
     b.classList.toggle("current", i === S.cur);
   });
-  const n = S.answers.filter(a=>a>0).length;
-  $("progress").textContent = `${n} / ${QUESTIONS.length} 문항 답함`;
+  if (cls) {
+    const m = STATUS.reveal && STATUS.meta;
+    $("progress").textContent = m ? `맞은 문항 ${QUESTIONS.filter((q,i)=>S.answers[i]===metaOf(q.n).ans).length} / ${QUESTIONS.length}` : "정답 공개 전";
+  } else {
+    $("progress").textContent = `${S.answers.filter(a=>a>0).length} / ${QUESTIONS.length} 문항 답함`;
+  }
 }
 
 /* ---------- 도표 (SVG) ---------- */
@@ -435,59 +653,89 @@ function chartSVG(){
   return s;
 }
 
-/* ---------- 문항 그리기 ---------- */
-function render(){
-  const q = QUESTIONS[S.cur];
-  const pp = $("passagePane"), qp = $("questionPane");
+function pageIdOf(q){ return q.story ? "story" : "q" + q.n; }
+
+function passageHTML(q, evList){
   let ph = `<div class="part-tag">${PART_INFO[q.part]}</div>`;
+  let body;
   if (q.story) {
     ph += `<p class="story-head">[14~16] 다음 글을 읽고, 물음에 답하시오. <span class="src">(수능 43~45번)</span></p>`;
-    ph += `<div class="passage story">${STORY}</div><div class="words"><b>Words</b> ${STORY_WORDS}</div>`;
+    body = STORY;
   } else {
     if (q.chart) ph += `<div class="chart-box">${chartSVG()}</div>`;
     if (q.given) ph += `<div class="given">${q.given}</div>`;
-    ph += `<div class="passage">${q.passage}</div>`;
-    if (q.words) ph += `<div class="words"><b>Words</b> ${q.words}</div>`;
+    body = q.passage;
   }
-  // 같은 Part 3 지문이면 스크롤 위치 유지
-  const keep = pp.dataset.story === "1" && q.story;
-  const st = pp.scrollTop;
-  pp.innerHTML = ph; pp.dataset.story = q.story ? "1" : "0";
-  pp.scrollTop = keep ? st : 0;
+  (evList || []).forEach(ev => { const i = body.indexOf(ev); if (i >= 0) body = body.slice(0,i) + `<mark class="ev">${ev}</mark>` + body.slice(i+ev.length); });
+  ph += `<div class="passage${q.story?" story":""}">${body}</div>`;
+  const w = q.story ? STORY_WORDS : q.words;
+  if (w) ph += `<div class="words"><b>Words</b> ${w}</div>`;
+  return ph;
+}
 
+function render(keepScroll){
+  const q = QUESTIONS[S.cur], cls = S.mode === "class", m = cls ? metaOf(q.n) : null;
+  const pane = $("passagePane");
+  const pid = pageIdOf(q);
+  const samePage = Ink.page === pid;
+  const st = pane.scrollTop;
+  $("paperContent").innerHTML = passageHTML(q, m ? m.ev : null);
+  Ink.setPage(pid);
+  pane.scrollTop = (samePage || keepScroll) ? st : 0;
+
+  // ---- 문항 영역 ----
+  const qp = $("questionPane");
+  const my = S.answers[S.cur];
   let qh = `<div class="qnum">${q.n}<span>/${QUESTIONS.length}</span></div>`;
   qh += `<p class="qtext">${q.q} <span class="src">(${q.src})</span></p><div class="choices">`;
   q.choices.forEach((c,i) => {
-    const sel = S.answers[S.cur] === i+1;
-    qh += `<button class="choice${sel?" sel":""}${q.inlineChoices?" short":""}" data-i="${i+1}">
-      <span class="cn">${CIRCLE[i]}</span>${q.inlineChoices ? "" : `<span class="ct">${c}</span>`}</button>`;
+    const v = i+1;
+    let cl = "choice" + (q.inlineChoices ? " short" : ""), tags = "";
+    if (!cls) { if (my === v) cl += " sel"; }
+    else {
+      if (my === v) { cl += " mine"; tags += `<span class="tag my">내 답</span>`; }
+      if (m && v === m.ans) { cl += " right"; tags += `<span class="tag ans">정답</span>`; }
+      else if (m && my === v) cl += " wrong";
+    }
+    qh += `<button class="${cl}" data-i="${v}" ${cls?"disabled":""}><span class="cn">${CIRCLE[i]}</span>${q.inlineChoices ? "" : `<span class="ct">${c}</span>`}${tags}</button>`;
   });
   qh += `</div>`;
+  if (cls) {
+    if (m) qh += `<div class="exp"><div class="h">${my===m.ans ? "맞았어요!" : my ? "다시 볼까요?" : "정답"} · 정답 ${CIRCLE[m.ans-1]}</div>${m.exp}<br><span style="font-size:13px;color:var(--muted)">지문의 노란 형광 문장이 근거예요.</span></div>`;
+    else qh += `<div class="exp wait">선생님이 정답을 공개하면 여기에 해설과 근거 문장이 나와요.</div>`;
+    qh += `<div class="note"><label for="noteBox">내 노트 · ${q.n}번</label><textarea id="noteBox" placeholder="해석, 모르는 단어, 선생님 설명을 적어 보세요.">${esc(S.notes[q.n]||"")}</textarea><div class="saved" id="noteSaved"></div></div>`;
+  }
+  const qst = qp.scrollTop;
   qp.innerHTML = qh;
-  qp.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+  qp.scrollTop = keepScroll ? qst : 0;
+
+  if (!cls) qp.querySelectorAll(".choice").forEach(b => b.onclick = () => {
     const v = +b.dataset.i;
-    S.answers[S.cur] = (S.answers[S.cur] === v) ? 0 : v;   // 다시 누르면 선택 취소
-    save(); render();
+    S.answers[S.cur] = (S.answers[S.cur] === v) ? 0 : v;
+    save(); render(true);
   });
+  const nb = $("noteBox");
+  if (nb) { let tmr; nb.oninput = () => { S.notes[q.n] = nb.value; clearTimeout(tmr); tmr = setTimeout(() => { save(); $("noteSaved").textContent = "저장됨"; }, 400); }; }
 
   $("prevBtn").disabled = S.cur === 0;
   const last = S.cur === QUESTIONS.length-1;
-  $("nextBtn").textContent = last ? "제출하기" : "다음 →";
-  $("nextBtn").classList.toggle("submit", last);
+  $("nextBtn").textContent = last ? (cls ? "처음 화면으로" : "제출하기") : "다음 →";
+  $("nextBtn").classList.toggle("submit", last && !cls);
   updateChips();
 }
 
 $("prevBtn").onclick = () => { if (S.cur>0){ S.cur--; save(); render(); } };
 $("nextBtn").onclick = () => {
   if (S.cur < QUESTIONS.length-1) { S.cur++; save(); render(); }
+  else if (S.mode === "class") goHome();
   else openModal();
 };
 document.addEventListener("keydown", e => {
   if ($("quiz").classList.contains("hidden") || !$("modal").classList.contains("hidden")) return;
-  if (e.target.tagName === "INPUT") return;
+  if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === "ArrowLeft") $("prevBtn").click();
   else if (e.key === "ArrowRight" && S.cur < QUESTIONS.length-1) $("nextBtn").click();
-  else if (/^[1-5]$/.test(e.key)) { S.answers[S.cur] = +e.key; save(); render(); }
+  else if (S.mode === "test" && /^[1-5]$/.test(e.key)) { S.answers[S.cur] = +e.key; save(); render(true); }
 });
 
 /* ---------- 제출 ---------- */
@@ -507,13 +755,12 @@ $("modalOk").onclick = async () => {
     const res = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ sid:S.sid, name:S.name, answers:S.answers,
-                             elapsed: Math.floor((Date.now()-S.startedAt)/1000) })
+      body: JSON.stringify({ sid:S.sid, name:S.name, answers:S.answers, elapsed: Math.floor((Date.now()-S.startedAt)/1000) })
     });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "제출에 실패했어요.");
     S.done = { score:data.score, total:data.total, ox:data.ox };
-    save(); clearInterval(timerId);
+    S.mode = null; save(); clearInterval(timerId);
     $("modal").classList.add("hidden");
     showResult();
   } catch (err) {
@@ -523,24 +770,197 @@ $("modalOk").onclick = async () => {
 };
 
 function showResult(){
-  show("result");
+  stopPolling(); show("result");
   $("resultName").textContent = `${S.sid} ${S.name}`;
   $("scoreBox").innerHTML = `<b>${S.done.score}</b> / ${S.done.total}`;
   $("oxGrid").innerHTML = S.done.ox.split("").map((c,i) =>
     `<div class="ox ${c==="O"?"o":"x"}"><span>${QUESTIONS[i].n}</span>${c==="O"?"○":"✕"}</div>`).join("");
 }
+$("toHomeBtn").onclick = goHome;
 
-$("resetBtn").onclick = () => {
-  const b = $("resetBtn");
-  if (!b.dataset.confirm) { b.dataset.confirm = "1"; b.textContent = "정말 초기화할까요? 한 번 더 누르세요"; return; }
-  try { localStorage.removeItem(KEY); } catch(e){}
-  location.reload();
-};
+/* =========================================================
+   필기 (크롬북 펜 · 애플 펜슬 · 마우스 · 손가락)
+   - 펜/마우스: 바로 필기
+   - 손가락: 기본은 화면 스크롤, '손가락 필기'를 켜면 필기
+   - 펜으로 쓰는 동안 손바닥 터치는 무시
+   ========================================================= */
+const Ink = (() => {
+  const paper = $("paper"), wrap = $("paperWrap"), host = $("paperHost"), pane = $("passagePane");
+  const hl = $("hlCanvas"), ink = $("inkCanvas");
+  const hctx = hl.getContext("2d"), ictx = ink.getContext("2d");
+  let page = null, scale = 1, tool = { type:"pen", color:"#2d4038" }, finger = false;
+  let cur = null, scrollPtr = null, penDown = false, history = {};
+  try { const t = JSON.parse(localStorage.getItem(KEY+"_tool")); if (t) { tool = t.tool || tool; finger = !!t.finger; } } catch(e){}
 
-/* ---------- 이어하기 ---------- */
-if (S.done) showResult();
-else if (S.sid && S.startedAt) startQuiz();
-else show("start");
+  const strokes = () => (INK[page] = INK[page] || []);
+  const hist = () => (history[page] = history[page] || []);
+
+  function layout(){
+    const avail = host.clientWidth - 48;
+    if (avail <= 0) return;
+    scale = avail / PAPER_W;
+    paper.style.transform = `scale(${scale})`;
+    const h = paper.querySelector(".paper-content").offsetHeight + 8;
+    wrap.style.height = Math.ceil(h * scale) + "px";
+    const ratio = (window.devicePixelRatio || 1) * Math.max(1, scale);
+    [hl, ink].forEach(c => {
+      c.width = Math.round(PAPER_W * ratio); c.height = Math.round(h * ratio);
+      c.style.width = PAPER_W + "px"; c.style.height = h + "px";
+      c.getContext("2d").setTransform(ratio, 0, 0, ratio, 0, 0);
+    });
+    redraw();
+  }
+
+  function drawStroke(s){
+    const p = s.p; if (!p.length) return;
+    if (s.t === "hl") {
+      hctx.strokeStyle = s.c; hctx.lineWidth = 18; hctx.lineCap = "round"; hctx.lineJoin = "round";
+      hctx.beginPath(); hctx.moveTo(p[0][0], p[0][1]);
+      if (p.length === 1) hctx.lineTo(p[0][0]+0.1, p[0][1]);
+      for (let i=1;i<p.length;i++) hctx.lineTo(p[i][0], p[i][1]);
+      hctx.stroke();
+    } else {
+      ictx.strokeStyle = s.c; ictx.fillStyle = s.c; ictx.lineCap = "round"; ictx.lineJoin = "round";
+      if (p.length === 1) { ictx.beginPath(); ictx.arc(p[0][0], p[0][1], wOf(s,p[0])/2, 0, 7); ictx.fill(); return; }
+      for (let i=1;i<p.length;i++) seg(s, p[i-1], p[i]);
+    }
+  }
+  function wOf(s, pt){ return s.w * (pt[2] != null ? 0.55 + pt[2]*0.9 : 1); }
+  function seg(s, a, b){
+    ictx.lineWidth = (wOf(s,a) + wOf(s,b)) / 2;
+    ictx.beginPath(); ictx.moveTo(a[0], a[1]); ictx.lineTo(b[0], b[1]); ictx.stroke();
+  }
+  function redrawHL(){ hctx.clearRect(0,0,PAPER_W,99999); strokes().forEach(s => s.t==="hl" && drawStroke(s)); if (cur && cur.s && cur.s.t==="hl") drawStroke(cur.s); }
+  function redraw(){
+    if (!page) return;
+    ictx.clearRect(0,0,PAPER_W,99999);
+    strokes().forEach(s => s.t!=="hl" && drawStroke(s));
+    redrawHL();
+  }
+
+  function pos(e){
+    const r = paper.getBoundingClientRect();
+    return [Math.round((e.clientX - r.left)/scale*10)/10, Math.round((e.clientY - r.top)/scale*10)/10];
+  }
+
+  function eraseAt(x, y){
+    const arr = strokes(), r = 12; let hit = false;
+    for (let i = arr.length-1; i >= 0; i--) {
+      const s = arr[i], rr = r + (s.t==="hl" ? 9 : s.w);
+      if (s.p.some(pt => (pt[0]-x)**2 + (pt[1]-y)**2 < rr*rr)) { cur.removed.push({ i, s }); arr.splice(i,1); hit = true; }
+    }
+    if (hit) redraw();
+  }
+
+  ink.addEventListener("pointerdown", e => {
+    if (tool.type === "off") return;
+    if (e.pointerType === "touch") {
+      if (penDown || cur) return;                              // 펜으로 쓰는 중 → 손바닥 무시
+      if (!finger) { scrollPtr = { id:e.pointerId, y:e.clientY }; ink.setPointerCapture(e.pointerId); return; }
+      if (e.width > 40 && e.height > 40) return;               // 넓은 터치 = 손바닥
+    }
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (cur) return;
+    e.preventDefault();
+    ink.setPointerCapture(e.pointerId);
+    if (e.pointerType === "pen") penDown = true;
+    const [x,y] = pos(e);
+    if (tool.type === "eraser") { cur = { id:e.pointerId, eraser:true, removed:[] }; eraseAt(x,y); return; }
+    const pr = e.pointerType === "pen" && e.pressure > 0 ? Math.round(e.pressure*100)/100 : null;
+    const s = { t:tool.type, c:tool.color, w: tool.type === "pen" ? 2.4 : 18, p:[pr==null ? [x,y] : [x,y,pr]] };
+    cur = { id:e.pointerId, s };
+    if (s.t === "hl") redrawHL(); else drawStroke(s);
+  });
+
+  ink.addEventListener("pointermove", e => {
+    if (scrollPtr && e.pointerId === scrollPtr.id) {
+      pane.scrollTop -= (e.clientY - scrollPtr.y); scrollPtr.y = e.clientY; return;
+    }
+    if (!cur || e.pointerId !== cur.id) return;
+    e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of (evs.length ? evs : [e])) {
+      const [x,y] = pos(ev);
+      if (cur.eraser) { eraseAt(x,y); continue; }
+      const p = cur.s.p, last = p[p.length-1];
+      if ((x-last[0])**2 + (y-last[1])**2 < 0.8) continue;
+      const pt = last.length === 3 ? [x, y, Math.round((ev.pressure||0.5)*100)/100] : [x,y];
+      p.push(pt);
+      if (cur.s.t !== "hl") seg(cur.s, last, pt);
+    }
+    if (cur.s && cur.s.t === "hl") redrawHL();
+  });
+
+  function end(e){
+    if (scrollPtr && e.pointerId === scrollPtr.id) { scrollPtr = null; return; }
+    if (!cur || e.pointerId !== cur.id) return;
+    if (e.pointerType === "pen") penDown = false;
+    if (cur.eraser) { if (cur.removed.length) hist().push({ op:"del", items:cur.removed }); }
+    else { strokes().push(cur.s); hist().push({ op:"add", s:cur.s }); }
+    cur = null; redraw(); saveInk();
+  }
+  ink.addEventListener("pointerup", end);
+  ink.addEventListener("pointercancel", end);
+  ink.addEventListener("lostpointercapture", end);
+  // iPad: 애플 펜슬이 화면을 스크롤하지 않도록
+  ink.addEventListener("touchstart", e => { if (tool.type !== "off") e.preventDefault(); }, { passive:false });
+  ink.addEventListener("touchmove", e => { if (tool.type !== "off") e.preventDefault(); }, { passive:false });
+
+  function undo(){
+    const h = hist().pop(); if (!h) return;
+    const arr = strokes();
+    if (h.op === "add") { const i = arr.indexOf(h.s); if (i >= 0) arr.splice(i,1); }
+    else if (h.op === "del") h.items.slice().reverse().forEach(({i,s}) => arr.splice(Math.min(i, arr.length), 0, s));
+    else if (h.op === "clear") INK[page] = h.items;
+    redraw(); saveInk();
+  }
+  function clearAll(){
+    if (!strokes().length) return;
+    hist().push({ op:"clear", items:strokes().slice() });
+    INK[page] = []; redraw(); saveInk();
+  }
+
+  // ---- 도구 버튼 ----
+  function syncTools(){
+    document.querySelectorAll("#inkbar [data-tool]").forEach(b => {
+      b.classList.toggle("on", b.dataset.tool === tool.type && (!b.dataset.color || b.dataset.color === tool.color));
+    });
+    $("fingerBtn").classList.toggle("on", finger);
+    paper.classList.toggle("off", tool.type === "off");
+    paper.classList.toggle("eraser", tool.type === "eraser");
+    try { localStorage.setItem(KEY+"_tool", JSON.stringify({ tool, finger })); } catch(e){}
+  }
+  document.querySelectorAll("#inkbar [data-tool]").forEach(b => b.onclick = () => {
+    tool = { type:b.dataset.tool, color:b.dataset.color || tool.color }; syncTools();
+  });
+  $("fingerBtn").onclick = () => { finger = !finger; if (tool.type === "off" || tool.type === "eraser") tool = { type:"pen", color:"#2d4038" }; syncTools(); };
+  $("undoBtn").onclick = undo;
+  let clearT;
+  $("clearBtn").onclick = () => {
+    const b = $("clearBtn");
+    if (!b.classList.contains("danger")) { b.classList.add("danger"); b.textContent = "한 번 더 누르면 삭제"; clearTimeout(clearT); clearT = setTimeout(() => { b.classList.remove("danger"); b.textContent = "모두 지우기"; }, 2500); return; }
+    clearTimeout(clearT); b.classList.remove("danger"); b.textContent = "모두 지우기"; clearAll();
+  };
+  syncTools();
+
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(layout, 120); });
+  if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(layout, 60); }).observe(host);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout());
+
+  return {
+    get page(){ return page; },
+    setPage(id){ page = id; cur = null; layout(); }
+  };
+})();
+
+/* =========================================================
+   시작
+   ========================================================= */
+if (!S.sid) show("start");
+else if (S.mode === "test" && !S.done && S.startedAt) enterQuiz();
+else if (S.mode === "class") { show("home"); renderHome(); fetchStatus().then(() => { if (STATUS.open) enterQuiz(); else goHome(); }); startPolling(); }
+else goHome();
+
 </script>
 </body>
 </html>
